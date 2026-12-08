@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART-цели — Реймова Перизат</title>
+<meta name="description" content="Целеполагание в карьере по методике SMART: краткосрочная цель до 2027 года и долгосрочная до 2031 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#f6f3ee;
+  --surface:#ffffff;
+  --ink:#1f2430;
+  --muted:#5d6475;
+  --line:#e4ded4;
+  --primary:#2f3c7e;
+  --primary-2:#4b5aa8;
+  --amber:#e0a03a;
+  --teal:#2a9d8f;
+  --coral:#e0654a;
+  --sky:#3a7ca5;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(31,36,48,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:inherit}
+section[id]{scroll-margin-top:80px}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,243,238,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1100px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:16px}
+.brand span{color:var(--primary-2)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{
+  font-size:14px;color:var(--muted);text-decoration:none;
+  padding:8px 12px;border-radius:999px;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:#fff;color:var(--ink)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#2f3c7e 0%,#3b4a95 55%,#2a3366 100%);
+  color:#fff;padding:76px 24px 84px;
+  border-radius:0 0 36px 36px;
+}
+.hero::before{
+  content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.16),transparent 65%);
+  top:-240px;right:-160px;pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(224,160,58,.28),transparent 70%);
+  bottom:-260px;left:-120px;pointer-events:none;
+}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto;z-index:1}
+.chip{
+  display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+}
+.hero h1{
+  font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.03em;
+  margin-top:22px;font-weight:800;max-width:16ch;
+}
+.hero-sub{
+  margin-top:18px;max-width:62ch;font-size:17px;
+  color:rgba(255,255,255,.82);
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-block;padding:13px 22px;border-radius:999px;
+  font-size:15px;font-weight:700;text-decoration:none;transition:.2s;
+  border:1px solid transparent;
+}
+.btn-solid{background:#fff;color:var(--primary)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.btn-ghost{border-color:rgba(255,255,255,.42);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px}
+.stat{padding-left:16px;border-left:2px solid rgba(255,255,255,.25)}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:13px;color:rgba(255,255,255,.72)}
+
+/* ---------- SECTIONS ---------- */
+.section{max-width:1100px;margin:0 auto;padding:72px 24px}
+.section-head{margin-bottom:34px;max-width:72ch}
+.eyebrow{
+  font-size:12.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--primary-2);
+}
+h2{
+  font-size:clamp(25px,3.4vw,36px);line-height:1.15;
+  letter-spacing:-.02em;margin-top:8px;font-weight:800;
+}
+.lead{color:var(--muted);margin-top:12px;font-size:17px}
+
+/* ---------- OVERVIEW ---------- */
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.overview{grid-template-columns:1fr}}
+.goal-card{
+  position:relative;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 28px 26px;box-shadow:var(--shadow);
+  transition:transform .2s;
+}
+.goal-card:hover{transform:translateY(-3px)}
+.goal-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.goal-card.alt::before{background:linear-gradient(180deg,var(--amber),var(--coral))}
+.horizon{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:#eef0fa;color:var(--primary);
+}
+.goal-card.alt .horizon{background:#fdf1e0;color:#a86a12}
+.goal-card h3{font-size:20px;margin-top:14px;letter-spacing:-.01em;font-weight:800}
+.goal-card p{color:var(--muted);margin-top:8px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{
+  font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;
+  background:#f2efe8;color:var(--muted);border:1px solid var(--line);
+}
+
+/* ---------- STATEMENT ---------- */
+.statement{
+  background:var(--surface);border:1px solid var(--line);
+  border-left:5px solid var(--primary);border-radius:14px;
+  padding:22px 24px;font-size:17px;margin-bottom:26px;
+  box-shadow:var(--shadow);
+}
+.statement.alt{border-left-color:var(--amber)}
+.statement .label{
+  display:block;font-size:12px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+
+/* ---------- SMART GRID ---------- */
+.smart{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.smart{grid-template-columns:1fr}}
+.smart-item{
+  display:flex;gap:16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  transition:transform .2s,box-shadow .2s;
+}
+.smart-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.smart-item:last-child:nth-child(odd){grid-column:1 / -1}
+.letter{
+  flex:0 0 48px;width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;
+}
+.l-s{background:var(--primary)}
+.l-m{background:var(--sky)}
+.l-a{background:var(--teal)}
+.l-r{background:var(--amber)}
+.l-t{background:var(--coral)}
+.smart-item h3{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.smart-item h3 span{
+  display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-top:3px;
+}
+.smart-item p{margin-top:8px;font-size:15px;color:#3c4352}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.timeline::before{
+  content:"";position:absolute;top:8px;left:4%;right:4%;height:2px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2),var(--amber));
+  opacity:.35;
+}
+.tl-item{position:relative;padding-top:38px}
+.tl-item::before{
+  content:"";position:absolute;top:0;left:0;width:18px;height:18px;
+  border-radius:50%;background:#fff;border:4px solid var(--primary);
+  box-shadow:0 0 0 4px var(--bg);
+}
+.tl-item:nth-child(2)::before{border-color:var(--primary-2)}
+.tl-item:nth-child(3)::before{border-color:var(--amber)}
+.tl-date{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-2)}
+.tl-item h3{font-size:17px;margin-top:6px;font-weight:800;letter-spacing:-.01em}
+.tl-item p{font-size:14.5px;color:var(--muted);margin-top:6px}
+@media(max-width:760px){
+  .timeline{grid-template-columns:1fr}
+  .timeline::before{top:6px;bottom:6px;left:8px;right:auto;width:2px;height:auto}
+  .tl-item{padding-top:0;padding-left:38px;padding-bottom:6px}
+  .tl-item::before{top:4px}
+}
+
+/* ---------- TRACKER ---------- */
+.tracker{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+}
+.tracker-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;flex-wrap:wrap;
+}
+.tracker-head h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+.tracker-count{
+  font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap;
+  background:#f2efe8;border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;
+}
+.tracker-count b{font-size:20px;color:var(--primary)}
+.progress{
+  height:10px;border-radius:999px;background:#ece7de;
+  overflow:hidden;margin:18px 0 26px;
+}
+.progress-bar{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary),var(--teal));
+  transition:width .45s ease;
+}
+.group-title{
+  font-size:12.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+  margin:22px 0 8px;
+}
+.group-title:first-of-type{margin-top:0}
+.check{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 14px;border-radius:12px;cursor:pointer;
+  transition:background .15s;
+}
+.check:hover{background:#faf8f4}
+.check input{
+  width:20px;height:20px;flex:0 0 auto;margin-top:2px;
+  accent-color:var(--primary);cursor:pointer;
+}
+.check span{font-size:15.5px;transition:color .15s}
+.check input:checked + span{
+  color:var(--muted);
+  text-decoration:line-through;
+  text-decoration-color:rgba(47,60,126,.35);
+}
+.reset{
+  margin-top:20px;background:none;border:1px solid var(--line);
+  border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;
+  color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:.2s;
+}
+.reset:hover{background:#f2efe8;color:var(--ink)}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  border-top:1px solid var(--line);margin-top:20px;
+  padding:34px 24px 46px;text-align:center;
+}
+.footer p{font-size:14px;color:var(--muted)}
+.footer .name{font-weight:800;color:var(--ink)}
+
+/* ---------- REVEAL ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Перизат <span>· SMART</span></a>
+    <nav class="nav-links">
+      <a href="#overview">Обзор</a>
+      <a href="#short">2027</a>
+      <a href="#long">2031</a>
+      <a href="#path">Таймлайн</a>
+      <a href="#tracker">Трекер</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="chip">Портфолио · Задание №2</p>
+    <h1>Целеполагание в карьере по методике SMART</h1>
+    <p class="hero-sub">
+      Реймова Перизат · 2 курс, группа ПФИЯ-218. Две цели — на год и на пять лет —
+      проверенные по пяти критериям: конкретность, измеримость, достижимость,
+      значимость и сроки.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#short">Краткосрочная цель</a>
+      <a class="btn btn-ghost" href="#long">Долгосрочная цель</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2027</b><span>краткосрочная цель</span></div>
+      <div class="stat"><b>2031</b><span>долгосрочная цель</span></div>
+      <div class="stat"><b>B2 → C1</b><span>уровень немецкого</span></div>
+      <div class="stat"><b>7.5</b><span>целевой балл IELTS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ОБЗОР -->
+<section class="section" id="overview">
+  <div class="section-head reveal">
+    <p class="eyebrow">Обзор</p>
+    <h2>Две цели — один маршрут</h2>
+    <p class="lead">
+      Краткосрочная цель создаёт базу квалификации, долгосрочная — превращает её
+      в профессию. Вторая опирается на результаты первой.
+    </p>
+  </div>
+
+  <div class="overview">
+    <article class="goal-card reveal">
+      <span class="horizon">Горизонт 1 год · до ноября 2027</span>
+      <h3>Повышение квалификации</h3>
+      <p>
+        Поднять немецкий с B1 до B2, подготовиться и сдать IELTS на 7.5,
+        пройти 2 профессиональных курса по методике преподавания и разработать
+        5 учебных проектов.
+      </p>
+      <div class="tags">
+        <span class="tag">Goethe B2</span>
+        <span class="tag">IELTS 7.5</span>
+        <span class="tag">2 курса</span>
+        <span class="tag">5 разработок</span>
+      </div>
+    </article>
+
+    <article class="goal-card alt reveal">
+      <span class="horizon">Горизонт 5 лет · до ноября 2031</span>
+      <h3>Квалифицированный преподаватель</h3>
+      <p>
+        Стать преподавателем английского и немецкого языков с уровнем C1 в обоих,
+        опытом преподавания от 3 лет, собственным сайтом-портфолио и авторской
+        методикой обучения.
+      </p>
+      <div class="tags">
+        <span class="tag">C1 × 2 языка</span>
+        <span class="tag">стаж 3+ года</span>
+        <span class="tag">портфолио 30+</span>
+        <span class="tag">авторская методика</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- КРАТКОСРОЧНАЯ -->
+<section class="section" id="short">
+  <div class="section-head reveal">
+    <p class="eyebrow">Горизонт 1 год</p>
+    <h2>Краткосрочная цель · 2027</h2>
+  </div>
+
+  <div class="statement reveal">
+    <span class="label">Формулировка цели</span>
+    До ноября 2027 года повысить уровень немецкого языка с B1 до B2,
+    подготовиться и сдать IELTS на 7.5, пройти 2 профессиональных курса
+    по методике преподавания и разработать 5 учебных проектов
+    (конспектов уроков и интерактивных заданий).
+  </div>
+
+  <div class="smart">
+    <article class="smart-item reveal">
+      <div class="letter l-s">S</div>
+      <div>
+        <h3>Конкретность <span>Specific</span></h3>
+        <p>Повышение квалификации в преподавании иностранных языков. Конкретно: достижение уровня B2 по немецкому, сдача IELTS на 7.5, прохождение 2 курсов, создание 5 учебных разработок.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-m">M</div>
+      <div>
+        <h3>Измеримость <span>Measurable</span></h3>
+        <p>Сертификат Goethe-Institut B2; официальный сертификат IELTS с баллом 7.5; 2 сертификата о прохождении курсов; 5 готовых конспектов уроков и интерактивов в портфолио.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-a">A</div>
+      <div>
+        <h3>Достижимость <span>Achievable</span></h3>
+        <p>Регулярные самостоятельные занятия на платформах British Council и Deutsche Welle, онлайн-курсы, поддержка и материалы университета.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-r">R</div>
+      <div>
+        <h3>Значимость <span>Relevant</span></h3>
+        <p>Это базовые навыки и подтверждённые квалификации, без которых невозможно качественное преподавание языков и успешное трудоустройство.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-t">T</div>
+      <div>
+        <h3>Сроки <span>Time-bound</span></h3>
+        <p>До ноября 2027 года.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ДОЛГОСРОЧНАЯ -->
+<section class="section" id="long">
+  <div class="section-head reveal">
+    <p class="eyebrow">Горизонт 5 лет</p>
+    <h2>Долгосрочная цель · 2031</h2>
+  </div>
+
+  <div class="statement alt reveal">
+    <span class="label">Формулировка цели</span>
+    К ноябрю 2031 года стать квалифицированным преподавателем английского
+    и немецкого языков, имеющим уровень C1 в обоих языках, опыт преподавания
+    не менее 3 лет, собственный сайт-портфолио и авторскую методику обучения.
+  </div>
+
+  <div class="smart">
+    <article class="smart-item reveal">
+      <div class="letter l-s">S</div>
+      <div>
+        <h3>Конкретность <span>Specific</span></h3>
+        <p>Стать квалифицированным учителем английского и немецкого языков — работа в школе или языковом центре.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-m">M</div>
+      <div>
+        <h3>Измеримость <span>Measurable</span></h3>
+        <p>Уровень C1 в английском и немецком, подтверждённый сертификатами; педагогический стаж от 3 лет; созданная и апробированная авторская методика; портфолио с 30+ материалами.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-a">A</div>
+      <div>
+        <h3>Достижимость <span>Achievable</span></h3>
+        <p>Успешное окончание бакалавриата, официальное трудоустройство по специальности, педагогические практики и непрерывное повышение квалификации.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-r">R</div>
+      <div>
+        <h3>Значимость <span>Relevant</span></h3>
+        <p>Полностью соответствует главной жизненной цели — стать самостоятельным, востребованным и компетентным специалистом, приносящим пользу обществу.</p>
+      </div>
+    </article>
+
+    <article class="smart-item reveal">
+      <div class="letter l-t">T</div>
+      <div>
+        <h3>Сроки <span>Time-bound</span></h3>
+        <p>До ноября 2031 года.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ТАЙМЛАЙН -->
+<section class="section" id="path">
+  <div class="section-head reveal">
+    <p class="eyebrow">Маршрут</p>
+    <h2>Путь к цели</h2>
+    <p class="lead">Три точки, в которых видно, как краткосрочная цель переходит в долгосрочную.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <p class="tl-date">Сейчас · 2026</p>
+      <h3>Старт</h3>
+      <p>2 курс, ПФИЯ-218. Немецкий — B1. Начало подготовки: платформы, онлайн-курсы, первые разработки уроков.</p>
+    </div>
+    <div class="tl-item reveal">
+      <p class="tl-date">Ноябрь 2027</p>
+      <h3>Краткосрочная цель</h3>
+      <p>Goethe B2, IELTS 7.5, 2 курса по методике, 5 учебных проектов в портфолио. Первый подтверждённый уровень квалификации.</p>
+    </div>
+    <div class="tl-item reveal">
+      <p class="tl-date">Ноябрь 2031</p>
+      <h3>Долгосрочная цель</h3>
+      <p>C1 в двух языках, стаж 3+ года, авторская методика, сайт-портфолио с 30+ материалами. Дипломированный преподаватель.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ТРЕКЕР -->
+<section class="section" id="tracker">
+  <div class="section-head reveal">
+    <p class="eyebrow">Интерактив</p>
+    <h2>Трекер прогресса</h2>
+    <p class="lead">Отмечайте выполненные измеримые критерии — прогресс сохраняется в этом браузере.</p>
+  </div>
+
+  <div class="tracker reveal">
+    <div class="tracker-head">
+      <div>
+        <h3>Мои измеримые результаты</h3>
+        <p class="hint">10 критериев · краткосрочная и долгосрочная цели</p>
+      </div>
+      <div class="tracker-count"><b id="doneCount">0</b> / <span id="totalCount">10</span></div>
+    </div>
+
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+    <h4 class="group-title">Краткосрочная цель · до ноября 2027</h4>
+
+    <label class="check"><input type="checkbox" data-id="s1"><span>Сертификат Goethe-Institut B2 по немецкому</span></label>
+    <label class="check"><input type="checkbox" data-id="s2"><span>Сертификат IELTS с баллом 7.5</span></label>
+    <label class="check"><input type="checkbox" data-id="s3"><span>Профессиональный курс по методике преподавания — №1</span></label>
+    <label class="check"><input type="checkbox" data-id="s4"><span>Профессиональный курс по методике преподавания — №2</span></label>
+    <label class="check"><input type="checkbox" data-id="s5"><span>5 учебных проектов в портфолио (конспекты и интерактивы)</span></label>
+
+    <h4 class="group-title">Долгосрочная цель · до ноября 2031</h4>
+
+    <label class="check"><input type="checkbox" data-id="l1"><span>Сертификат C1 по английскому языку</span></label>
+    <label class="check"><input type="checkbox" data-id="l2"><span>Сертификат C1 по немецкому языку</span></label>
+    <label class="check"><input type="checkbox" data-id="l3"><span>Педагогический стаж от 3 лет</span></label>
+    <label class="check"><input type="checkbox" data-id="l4"><span>Авторская методика создана и апробирована</span></label>
+    <label class="check"><input type="checkbox" data-id="l5"><span>Сайт-портфолио с 30+ материалами</span></label>
+
+    <button class="reset" id="resetBtn" type="button">Сбросить отметки</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><span class="name">Реймова Перизат</span> · ПФИЯ-218 · Задание №2 «Целеполагание в карьере по методике SMART»</p>
+  <p style="margin-top:6px">Отметки в трекере хранятся локально в вашем браузере.</p>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'perizat-smart-tracker-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var bar = document.getElementById('progressBar');
+  var doneEl = document.getElementById('doneCount');
+  var totalEl = document.getElementById('totalCount');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+
+  boxes.forEach(function (b) {
+    if (saved[b.dataset.id]) b.checked = true;
+  });
+
+  function update() {
+    var total = boxes.length;
+    var checked = boxes.filter(function (b) { return b.checked; }).length;
+
+    doneEl.textContent = checked;
+    totalEl.textContent = total;
+    bar.style.width = (total ? (checked / total) * 100 : 0) + '%';
+
+    var state = {};
+    boxes.forEach(function (b) { if (b.checked) state[b.dataset.id] = true; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+
+  resetBtn.addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+
+  update();
+
+  // Плавное появление блоков
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
